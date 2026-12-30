@@ -1,35 +1,33 @@
 plugins {
-    id("com.android.application") version "8.6.1"
-    id("org.jetbrains.kotlin.android") version "2.0.20"
-}
-
-val generatedImeRes = layout.buildDirectory.dir("generated/ime-res")
-
-val generateImeResource by tasks.registering(Copy::class) {
-    from("method.xml")
-    into(generatedImeRes.map { it.dir("xml") })
+    id("com.android.application") version "8.7.3"
+    id("org.jetbrains.kotlin.android") version "2.0.21"
 }
 
 android {
-    namespace = "com.kurdkey.keyboard"
+    namespace = "com.kurdappdev.kurdkey"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.kurdkey.keyboard"
+        applicationId = "com.kurdappdev.kurdkey"
         minSdk = 23
-        targetSdk = 28
+        targetSdk = 35
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "1.0"
     }
 
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")
         java.srcDirs(".")
-        res.srcDir(generatedImeRes)
+        res.srcDir(layout.buildDirectory.dir("generated/kurdkey-res"))
     }
 }
 
+val generateKeyboardResources by tasks.registering(Copy::class) {
+    from("method.xml")
+    into(layout.buildDirectory.dir("generated/kurdkey-res/xml"))
+    rename { "method.xml" }
+}
 
- tasks.named("preBuild").configure {
-    dependsOn(generateImeResource)
+tasks.named("preBuild").configure {
+    dependsOn(generateKeyboardResources)
 }

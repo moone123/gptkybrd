@@ -1,11 +1,11 @@
-# KurdKey Sorani — flat-root Android project
+# KurdKey – Sorani Android Keyboard
 
-This layout keeps the Android project files at the repository root. There is no `app/` folder. The only required nested paths are `res/xml/` for Android input-method metadata and `.github/workflows/` for GitHub Actions.
+This is a flat Gradle Android project: the manifest, Kotlin source, and `method.xml` are in the repository root. Gradle copies `method.xml` into a generated Android resource directory during the build, so you do not need to create or upload a `res` folder.
 
-## Build on GitHub from a phone
-1. Create an empty GitHub repository.
-2. Upload the contents of this ZIP to the repository root. Keep `.github/workflows/android.yml` and `res/xml/method.xml` at those exact paths.
-3. Open **Actions** → **Build KurdKey APK** → **Run workflow**.
-4. Download the `KurdKey-Sorani-debug-apk` artifact after the run succeeds.
+## Build with GitHub Actions
+1. Upload the root files to a GitHub repository. Keep `.github/workflows/android.yml` at that exact path (GitHub Actions requires it).
+2. Open the repository's **Actions** tab.
+3. Select **Build Android APK** and press **Run workflow** (or push to `main`/`master`).
+4. Download `KurdKey-debug-apk` from the completed workflow run's Artifacts section.
 
-This is an independent starter keyboard, not the original KurdKey app or a full feature-for-feature reproduction. It currently provides a basic Sorani/English Android keyboard.
+The keyboard implementation here is a minimal starter layout; it is not yet a pixel-perfect recreation of a reference screenshot.
